@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="pt-BR" class="h-full">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saúde &amp; Bem-Estar</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+    <script src="/_sdk/element_sdk.js"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Outfit:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet">
+    <link rel="icon" href="imgs/cuidados-de-saude (2).png">
+    <style>
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+    scroll-behavior: smooth;
+}
+        
+
+        * {
+            cursor: default;
+        }
+
+        .card-zone {
+            cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Ccircle cx='14' cy='14' r='12' fill='%23F4A261' opacity='0.8'/%3E%3Ccircle cx='14' cy='14' r='5' fill='white'/%3E%3C/svg%3E") 14 14, pointer;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floatCircle {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-15px) rotate(5deg);
+            }
+        }
+
+        @keyframes pulseGlow {
+
+            0%,
+            100% {
+                opacity: 0.6;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes diagonalMove {
+            0% {
+                background-position: 0% 0%;
+            }
+
+            100% {
+                background-position: 100% 100%;
+            }
+        }
+
+        .fade-up {
+            opacity: 0;
+            animation: fadeUp 0.7s ease forwards;
+        }
+
+        .fade-up-d1 {
+            animation-delay: 0.1s;
+        }
+
+        .fade-up-d2 {
+            animation-delay: 0.25s;
+        }
+
+        .fade-up-d3 {
+            animation-delay: 0.4s;
+        }
+
+        .fade-up-d4 {
+            animation-delay: 0.55s;
+        }
+
+        .float-anim {
+            animation: floatCircle 4s ease-in-out infinite;
+        }
+
+        .float-anim-alt {
+            animation: floatCircle 5s ease-in-out infinite 1s;
+        }
+
+        .pulse-glow {
+            animation: pulseGlow 3s ease-in-out infinite;
+        }
+
+        .modal-anim {
+            animation: slideIn 0.3s ease;
+        }
+
+        .diagonal-bg {
+            background: linear-gradient(135deg, #2A9D8F 0%, #2A9D8F 40%, #1F7A73 40%, #1F7A73 60%, #F4A261 60%, #F4A261 75%, #E76F51 75%);
+        }
+
+        .hero-bg {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            left: -10%;
+            width: 120%;
+            height: 160%;
+            background: linear-gradient(135deg, #2A9D8F 0%, #2A9D8F 45%, transparent 45%),
+                linear-gradient(225deg, #E76F51 0%, #E76F51 20%, transparent 20%);
+            z-index: 0;
+            transform: skewY(-6deg);
+        }
+
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            bottom: -5%;
+            right: -5%;
+            width: 50%;
+            height: 50%;
+            background: linear-gradient(135deg, #F4A261 0%, #E76F51 100%);
+            border-radius: 50% 0 0 0;
+            z-index: 0;
+            opacity: 0.3;
+        }
+
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .video-thumb {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        .video-thumb::after {
+            content: '▶';
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            background: rgba(0, 0, 0, 0.35);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .video-thumb:hover::after {
+            opacity: 1;
+        }
+
+        .deco-circle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+    </style>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+    </style>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+</head>
+
+<body class="h-full overflow-auto" style="font-family: 'Outfit', sans-serif; background: #F5F5F5;">
+    <!-- HERO -->
+    <section class="hero-bg relative" style="min-height: 500px;">
+        <div class="relative z-10 flex flex-col items-center justify-center text-center px-6 py-24 md:py-32">
+            <!-- Decorative circles -->
+            <div class="deco-circle float-anim"
+                style="width:80px;height:80px;background:rgba(244,162,97,0.4);top:10%;left:8%;"></div>
+            <div class="deco-circle float-anim-alt"
+                style="width:50px;height:50px;background:rgba(255,255,255,0.3);top:20%;right:12%;"></div>
+            <div class="deco-circle pulse-glow"
+                style="width:120px;height:120px;border:3px solid rgba(255,255,255,0.25);top:60%;left:5%;"></div>
+            <div class="deco-circle float-anim"
+                style="width:35px;height:35px;background:#E76F51;opacity:0.5;bottom:15%;right:8%;"></div>
+            <div class="fade-up">
+                <span class="inline-block px-4 py-1 rounded-full text-sm font-semibold tracking-widest mb-4"
+                    style="background:#F4A261;color:#fff;">✦ SUA JORNADA COMEÇA AQUI ✦</span>
+            </div>
+            <h1 id="heroTitle"
+                class="fade-up fade-up-d1 text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-none mb-4"
+                style="font-family:'Bebas Neue',sans-serif;color:#fff;text-shadow:2px 4px 12px rgba(0,0,0,0.2);">SAÚDE
+                &amp; BEM-ESTAR</h1>
+            <p id="heroSubtitle" class="fade-up fade-up-d2 text-xl md:text-2xl font-light mb-6" style="color:#F4A261;">
+                SAÚDE E PRÁTICAS INTEGRATIVAS NA PROMOÇÃO DO BEM- ESTAR FÍSICO E EMOCIONAL</p>
+            <p id="heroDesc" class="fade-up fade-up-d3 max-w-xl text-base md:text-lg"
+                style="color:#c84c2d;">Descubra o caminho para uma vida mais saudável com dicas práticas
+                sobre sono, alimentação e exercícios físicos.</p>
+            <div class="fade-up fade-up-d4 mt-8 flex gap-4 flex-wrap justify-center">
+                <a href="#videos" class="px-8 py-3 rounded-full font-semibold text-white transition-all hover:scale-105"
+                    style="background:#E76F51;">
+                    Ver Vídeos
+                </a>
+            </div>
+        </div><!-- Diagonal bottom cut -->
+        <div style="position:absolute;bottom:-1px;left:0;width:100%;overflow:hidden;line-height:0;">
+            <svg viewbox="0 0 1200 80" preserveaspectratio="none" style="width:100%;height:60px;">
+                <polygon fill="#F5F5F5" points="0,80 1200,0 1200,80" />
+            </svg>
+        </div>
+    </section><!-- CARDS -->
+    <section id="cards" class="px-6 py-16 md:py-24 max-w-6xl mx-auto w-full">
+        <div class="text-center mb-14">
+            <span class="inline-block w-12 h-1 rounded mb-3" style="background:#F4A261;"></span>
+            <h2 class="text-3xl md:text-5xl font-bold tracking-tight"
+                style="font-family:'Bebas Neue',sans-serif;color:#1F7A73;">PILARES DA SAÚDE</h2>
+            <p class="mt-2" style="color:#2A9D8F;">Três áreas essenciais para o seu bem-estar</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Card 1 -->
+            <div class="card-zone card-hover fade-up rounded-2xl p-8 relative overflow-hidden" style="background:#fff;">
+                <div class="deco-circle"
+                    style="width:100px;height:100px;background:rgba(42,157,143,0.08);top:-20px;right:-20px;"></div>
+                <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-5"
+                    style="background:linear-gradient(135deg,#2A9D8F,#1F7A73);">
+                    <i data-lucide="moon" style="width:30px;height:30px;color:#fff;"></i>
+                </div>
+                <h3 id="card1Title" class="text-2xl font-bold mb-3"
+                    style="font-family:'Bebas Neue',sans-serif;color:#E76F51;">SONO</h3>
+                <p style="color:#555;line-height:1.7;">Dormir bem é a base da saúde. Aprenda técnicas para melhorar a
+                    qualidade do seu sono e restaurar corpo e mente.</p>
+            </div><!-- Card 2 -->
+            <div class="card-zone card-hover fade-up fade-up-d2 rounded-2xl p-8 relative overflow-hidden"
+                style="background:#fff;">
+                <div class="deco-circle"
+                    style="width:100px;height:100px;background:rgba(244,162,97,0.1);top:-20px;right:-20px;"></div>
+                <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-5"
+                    style="background:linear-gradient(135deg,#F4A261,#E76F51);">
+                    <i data-lucide="apple" style="width:30px;height:30px;color:#fff;"></i>
+                </div>
+                <h3 id="card2Title" class="text-2xl font-bold mb-3"
+                    style="font-family:'Bebas Neue',sans-serif;color:#E76F51;">ALIMENTAÇÃO</h3>
+                <p style="color:#555;line-height:1.7;">Uma alimentação equilibrada é fundamental. Descubra receitas
+                    nutritivas e hábitos alimentares saudáveis.</p>
+
+            </div><!-- Card 3 -->
+            <div class="card-zone card-hover fade-up fade-up-d4 rounded-2xl p-8 relative overflow-hidden"
+                style="background:#fff;">
+                <div class="deco-circle"
+                    style="width:100px;height:100px;background:rgba(42,157,143,0.08);top:-20px;right:-20px;"></div>
+                <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-5"
+                    style="background:linear-gradient(135deg,#2A9D8F,#1F7A73);">
+                    <i data-lucide="dumbbell" style="width:30px;height:30px;color:#fff;"></i>
+                </div>
+                <h3 id="card3Title" class="text-2xl font-bold mb-3"
+                    style="font-family:'Bebas Neue',sans-serif;color:#E76F51;">EXERCÍCIOS</h3>
+                <p style="color:#555;line-height:1.7;">Mova-se! Exercícios regulares fortalecem o corpo, elevam o humor
+                    e previnem doenças crônicas.</p>
+
+            </div>
+        </div>
+    </section><!-- Diagonal divider -->
+    <div class="w-full relative" style="height:60px;overflow:hidden;">
+        <svg viewbox="0 0 1200 80" preserveaspectratio="none" style="width:100%;height:100%;">
+            <polygon fill="#2A9D8F" points="0,80 1200,0 1200,80" />
+        </svg>
+    </div><!-- VIDEOS -->
+    <section id="videos" style="background:#229184;" class="relative px-6 py-16 md:py-24 w-full">
+        <div class="deco-circle float-anim-alt"
+            style="width:150px;height:150px;border:3px solid rgba(255,255,255,0.1);top:5%;right:3%;"></div>
+        <div class="deco-circle float-anim"
+            style="width:60px;height:60px;background:rgba(244,162,97,0.3);bottom:10%;left:5%;"></div>
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-14">
+                <span class="inline-block w-12 h-1 rounded mb-3" style="background:#F4A261;"></span>
+                <h2 class="text-3xl md:text-5xl font-bold tracking-tight text-white"
+                    style="font-family:'Bebas Neue',sans-serif;">VÍDEOS RECOMENDADOS</h2>
+                <p style="color:rgba(255,255,255,0.7);">Conteúdos selecionados para inspirar sua rotina</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="videoGrid">
+            </div>
+        </div>
+    </section><!-- Diagonal top for footer -->
+    <div class="w-full relative" style="height:60px;overflow:hidden;background:#2A9D8F;">
+        <svg viewbox="0 0 1200 80" preserveaspectratio="none" style="width:100%;height:100%;">
+            <polygon fill="#1F7A73" points="0,0 1200,80 0,80" />
+        </svg>
+    </div><!-- FOOTER -->
+    <footer class="px-6 py-10 text-center w-full" style="background:#1F7A73;">
+        <p id="footerText" class="text-white font-light opacity-80">© 2026 Saúde &amp; Bem-Estar — Cuide de você, todos
+            os dias.</p>
+    </footer><!-- VIDEO MODAL -->
+    <div id="videoModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4"
+        style="background:rgba(0,0,0,0.8);">
+        <div class="modal-anim relative w-full max-w-3xl rounded-2xl overflow-hidden" style="background:#1F7A73;">
+            <button onclick="closeModal()"
+                class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full flex items-center justify-center"
+                style="background:rgba(0,0,0,0.4);color:#fff;"> <i data-lucide="x" style="width:20px;height:20px;"></i>
+            </button>
+            <div id="modalContent" class="p-6">
+                <div class="aspect-video rounded-xl flex items-center justify-center" style="background:#000;">
+                    <p class="text-white text-lg">Carregando...</p>
+                </div>
+            </div>
+            <div class="px-6 pb-6">
+                <h3 id="modalTitle" class="text-xl font-bold text-white" style="font-family:'Bebas Neue',sans-serif;">
+                </h3>
+                <p id="modalDesc" class="text-sm mt-1" style="color:rgba(255,255,255,0.7);"></p>
+            </div>
+        </div>
+    </div>
+    <script>
+        const videos = [
+            { id: 1, title: "EQUILÍBRIO", desc: "Entenda como pequenas mudanças na rotina ajudam a manter corpo e mente em harmonia.", color: "#E76F51", icon: "scale", url: "https://www.youtube.com/embed/hWHF2YDdJjM?si=XScoAEP6qwRK5I-P" },
+            { id: 2, title: "SINAIS DE ALERTA NO CORPO", desc: "Aprenda a reconhecer sinais do seu corpo que podem indicar problemas de saúde.", color: "#F4A261", icon: "alert-circle", url: "https://www.youtube.com/embed/_PKK5bgNP5A?si=Kg0jy4d3EMma31TA" },
+            { id: 3, title: "ÁGUA E ALIMENTAÇÃO", desc: "Descubra a importância da hidratação e de uma alimentação equilibrada no dia a dia.", color: "#2A9D8F", icon: "droplets", url: "https://www.youtube.com/embed/OuA-u2Yf11w?si=AMtkO_pEgvRnYRCx" },
+            { id: 4, title: "COMO ALIVIAR ESTRESSE E ANSIEDADE", desc: "Técnicas simples para reduzir o estresse e melhorar o bem-estar emocional.", color: "#1F7A73", icon: "brain", url: "https://www.youtube.com/embed/aUOdjdyC0fM?si=vM3Ya_Oo4kxuraWC" },
+            { id: 5, title: "COMO DORMIR MELHOR", desc: "Dicas práticas para melhorar a qualidade do sono e descansar melhor.", color: "#E76F51", icon: "moon", url: "https://www.youtube.com/embed/jx8annGrzQE?si=WLiNYWim8LAdObtC" },
+            { id: 6, title: "SHAKES | VIDA & SAÚDE", desc: "Receitas simples de shakes nutritivos para fortalecer o corpo.", color: "#F4A261", icon: "coffee", url: "https://www.youtube.com/embed/wQr3d8jGgfI?si=-PiXWEDev-b28G6U" },
+            { id: 7, title: "RECEITAS DE SHAKES SAUDÁVEIS", desc: "Ideias de shakes saudáveis para incluir na sua rotina alimentar.", color: "#2A9D8F", icon: "utensils", url: "https://www.youtube.com/embed/-jLWyRbYwJ0?si=AhI6107Uul_rofqi" },
+            { id: 8, title: "ENFRENTE O SEDENTARISMO", desc: "Exercícios simples para fazer em casa e sair do sedentarismo.", color: "#1F7A73", icon: "dumbbell", url: "https://www.youtube.com/embed/zhAb6IGw3W0?si=G234BPBGaE5KVNW5" }
+        ];
+
+        const grid = document.getElementById('videoGrid');
+        videos.forEach((v, i) => {
+            const card = document.createElement('div');
+            card.className = `card-zone card-hover fade-up rounded-2xl overflow-hidden`;
+            card.style.cssText = `background:#fff;animation-delay:${i * 0.1}s;`;
+            card.innerHTML = `
+    <div class="video-thumb aspect-video flex items-center justify-center" style="background:${v.color};" onclick="openModal(${v.id})">
+        <i data-lucide="${v.icon}" style="width:48px;height:48px;color:rgba(255,255,255,0.9);position:relative;z-index:1;"></i>
+    </div>
+    <div class="p-5">
+    <h4 class="font-bold text-lg" style="font-family:'Bebas Neue',sans-serif;color:#1F7A73;">${v.title}</h4>
+    <p class="text-sm mt-1" style="color:#888;">${v.desc}</p>
+    </div>`;
+            grid.appendChild(card);
+            lucide.createIcons();
+        });
+
+        function openModal(id) {
+            const v = videos.find(x => x.id === id);
+            if (!v) return;
+            document.getElementById('modalTitle').textContent = v.title;
+            document.getElementById('modalDesc').textContent = v.desc;
+
+            // Detecta se é URL do YouTube ou arquivo local
+            const isYouTube = v.url.includes('youtube.com') || v.url.includes('youtu.be');
+
+            if (isYouTube) {
+                // Para YouTube, usar iframe
+                document.getElementById('modalContent').innerHTML = `
+    <iframe 
+        class="w-full rounded-xl" 
+        style="aspect-ratio: 16/9;" 
+        src="${v.url}" 
+        frameborder="0" 
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+        allowfullscreen>
+    </iframe>`;
+            } else {
+                // Para vídeos locais, usar elemento video
+                document.getElementById('modalContent').innerHTML = `
+    <video 
+        class="w-full rounded-xl" 
+        style="aspect-ratio: 16/9;background:#000;" 
+        controls 
+        autoplay>
+        <source src="${v.url}" type="video/mp4">
+        Seu navegador não suporta o elemento de vídeo.
+    </video>`;
+            }
+
+            const m = document.getElementById('videoModal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeModal() {
+            const m = document.getElementById('videoModal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        document.getElementById('videoModal').addEventListener('click', function (e) {
+            if (e.target === this) closeModal();
+        });
+
+        lucide.createIcons();
+
+        // Element SDK
+        const defaultConfig = {
+            hero_title: "SAÚDE & BEM-ESTAR",
+            hero_subtitle: "Transforme sua vida hoje",
+            hero_description: "Descubra o caminho para uma vida mais saudável com dicas práticas sobre sono, alimentação e exercícios físicos.",
+            card1_title: "SONO",
+            card2_title: "ALIMENTAÇÃO",
+            card3_title: "EXERCÍCIOS",
+            footer_text: "© 2025 Saúde & Bem-Estar — Cuide de você, todos os dias.",
+            background_color: "#F5F5F5",
+            surface_color: "#FFFFFF",
+            text_color: "#1F7A73",
+            primary_action_color: "#E76F51",
+            secondary_action_color: "#F4A261",
+            font_family: "Bebas Neue",
+            font_size: 16
+        };
+
+        function applyConfig(config) {
+            const c = { ...defaultConfig, ...config };
+
+            document.getElementById('heroTitle').textContent = c.hero_title;
+            document.getElementById('heroSubtitle').textContent = c.hero_subtitle;
+            document.getElementById('heroDesc').textContent = c.hero_description;
+            document.getElementById('card1Title').textContent = c.card1_title;
+            document.getElementById('card2Title').textContent = c.card2_title;
+            document.getElementById('card3Title').textContent = c.card3_title;
+            document.getElementById('footerText').textContent = c.footer_text;
+
+            document.body.style.background = c.background_color;
+
+            document.querySelectorAll('.card-hover').forEach(el => {
+                if (el.closest('#videoGrid') || el.querySelector('.video-thumb')) return;
+                el.style.background = c.surface_color;
+            });
+
+            const headingFont = `${c.font_family}, 'Bebas Neue', sans-serif`;
+            const bodyFont = `${c.font_family}, 'Outfit', sans-serif`;
+            document.querySelectorAll('[style*="font-family"]').forEach(el => {
+                if (el.style.fontFamily.includes('Bebas')) el.style.fontFamily = headingFont;
+            });
+            document.getElementById('heroTitle').style.fontFamily = headingFont;
+            document.getElementById('heroSubtitle').style.fontFamily = bodyFont;
+            document.getElementById('heroDesc').style.fontFamily = bodyFont;
+            document.getElementById('heroDesc').style.fontSize = `${c.font_size}px`;
+            document.getElementById('heroSubtitle').style.fontSize = `${c.font_size * 1.4}px`;
+            document.getElementById('heroTitle').style.fontFamily = headingFont;
+
+            document.querySelectorAll('h3[id^="card"]').forEach(el => {
+                el.style.color = c.primary_action_color;
+                el.style.fontFamily = headingFont;
+            });
+
+            document.getElementById('heroSubtitle').style.color = c.secondary_action_color;
+        }
+
+        window.elementSdk.init({
+            defaultConfig,
+            onConfigChange: async (config) => applyConfig(config),
+            mapToCapabilities: (config) => ({
+                recolorables: [
+                    { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+                    { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+                    { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+                    { get: () => config.primary_action_color || defaultConfig.primary_action_color, set: (v) => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); } },
+                    { get: () => config.secondary_action_color || defaultConfig.secondary_action_color, set: (v) => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); } }
+                ],
+                borderables: [],
+                fontEditable: {
+                    get: () => config.font_family || defaultConfig.font_family,
+                    set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+                },
+                fontSizeable: {
+                    get: () => config.font_size || defaultConfig.font_size,
+                    set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+                }
+            }),
+            mapToEditPanelValues: (config) => new Map([
+                ["hero_title", config.hero_title || defaultConfig.hero_title],
+                ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+                ["hero_description", config.hero_description || defaultConfig.hero_description],
+                ["card1_title", config.card1_title || defaultConfig.card1_title],
+                ["card2_title", config.card2_title || defaultConfig.card2_title],
+                ["card3_title", config.card3_title || defaultConfig.card3_title],
+                ["footer_text", config.footer_text || defaultConfig.footer_text]
+            ])
+        });
+    </script>
+    <script>(function () { function c() { var b = a.contentDocument || a.contentWindow.document; if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'9f0d720f67132861',t:'MTc3Njk1MzM2Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
+</body>
+
+</html>
